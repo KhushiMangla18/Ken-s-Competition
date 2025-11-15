@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AarogyaAI - The Family Health Guardian</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-primary': '#00796B',
+                        'brand-secondary': '#00BFA5',
+                        'brand-light': '#E0F2F1',
+                        'brand-warm': '#FFF8E1',
+                        'brand-dark': '#333333',
+                        'brand-gray': '#667085',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(224, 242, 241, 0.5) 0%, rgba(255, 248, 225, 0.8) 100%);
+        }
+        
+        /* Interactive "AI Advantage" Slider Styling */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 1rem;
+            border: 1px solid #ddd;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            min-height: 400px; 
+            display: flex; 
+            align-items: center; 
+        }
+        .slider-image-before, .slider-image-after {
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            min-height: 400px;
+        }
+        .slider-image-after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+            z-index: 10; 
+        }
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background-color: white;
+            cursor: ew-resize;
+            transform: translateX(-2px);
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            z-index: 20;
+        }
+        .slider-handle:before {
+            content: '\f19b';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            border: 2px solid #00796B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Phosphor Icons";
+            font-size: 20px;
+            color: #00796B;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Dashboard Interactive Tab Styles */
+        .dashboard-tab {
+            @apply flex-1 px-3 py-3 text-sm font-semibold text-brand-gray border-b-4 border-transparent cursor-pointer transition-all duration-300 text-center;
+        }
+        .dashboard-tab.active {
+            @apply text-brand-primary border-brand-primary;
+        }
+        .dashboard-content {
+            @apply p-4;
+        }
+
+        /* Phone Mockup Container (Upright) */
+        .phone-mockup {
+            position: relative;
+            max-width: 400px;
+            margin: auto;
+            background: #222;
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3), inset 0 0 3px rgba(255,255,255,0.2);
+            border: 2px solid #444;
+            transition: all 0.5s ease;
+        }
+        .phone-mockup:hover {
+            transform: scale(1.02); 
+        }
+        .phone-screen {
+            background: #f7f7f7;
+            border-radius: 28px;
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            aspect-ratio: 9 / 19.5;
+            display: flex;
+            flex-direction: column;
+        }
+        .phone-notch {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 18px;
+            background: #222;
+            border-radius: 10px;
+            z-index: 20; 
+        }
+        .phone-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            background-color: white;
+            padding-top: 40px; 
+            padding-bottom: 20px; 
+        }
+        .phone-content::-webkit-scrollbar { display: none; }
+        .phone-content { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Status bar for phone mockup */
+        .phone-status-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 40px; 
+            background-color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end; 
+            padding: 0 1rem 8px 1rem;
+            font-size: 0.75rem;
+            color: #333;
+            font-weight: 600;
+            z-index: 10;
+        }
+        .phone-status-bar i {
+            font-size: 1rem;
+        }
+
+        /* Home indicator for phone mockup */
+        .phone-home-indicator {
+            position: absolute;
+            bottom: 5px; 
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px; 
+            height: 4px; 
+            background-color: #333;
+            border-radius: 2px;
+            z-index: 10;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .task-item i {
+            font-size: 1.5rem;
+            margin-right: 12px;
+        }
+        .task-item.done {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+        .task-item.done i {
+            color: #00BFA5;
+        }
+        .task-item.pending i {
+            color: #cbd5e1;
+        }
+        
+        /* Custom Styles for Slider Flow Diagram */
+        .flow-arrow {
+            @apply text-brand-gray text-3xl mx-4;
+        }
+        .flow-icon-box {
+            @apply flex flex-col items-center justify-center p-4 rounded-xl shadow-md transition-all duration-300;
+        }
+        .before-flow-icon {
+            @apply bg-white/70 text-brand-dark hover:shadow-xl;
+        }
+        .after-flow-icon {
+            @apply bg-brand-light/90 text-brand-primary hover:shadow-xl;
+        }
+        .flow-label {
+            @apply mt-2 text-sm font-semibold;
+        }
+
+        /* FAQ Accordion Styling (Correct) */
+        .faq-question-button {
+            width: 100%; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            text-align: left;
+            transition: background-color 0.3s ease;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding-top: 0;
+            padding-bottom: 0;
+            transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+        }
+        .faq-answer.active {
+            max-height: 500px; 
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        .faq-question-button .ph-caret-down {
+            transition: transform 0.3s ease;
+        }
+        .faq-question-button.active .ph-caret-down {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+
+<body class="bg-white text-brand-dark">
+
+    <header class="sticky top-0 z-50 w-full bg-white shadow-md border-b border-gray-100">
+        <div class="border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-end items-center h-12 space-x-6">
+                    <a href="#" class="text-sm font-medium text-brand-dark hover:text-brand-primary transition-colors">
+                        About Us
+                    </a>
+                    <a href="#" class="text-sm font-medium text-brand-dark hover:text-brand-primary transition-colors">
+                        Blogs
+                    </a>
+                    <a href="#" class="text-sm font-medium text-brand-dark hover:text-brand-primary transition-colors flex items-center">
+                        <i class="ph ph-magnifying-glass mr-1"></i> Search Website
+                    </a>
+                    <a href="tel:18003090309" class="text-sm font-medium text-brand-dark hover:text-brand-primary transition-colors flex items-center">
+                        <i class="ph ph-phone mr-1"></i> 18003090309
+                    </a>
+                    <div class="group relative inline-block">
+                        <button class="text-sm font-medium text-brand-dark hover:text-brand-primary transition-colors flex items-center">
+                            <i class="ph ph-map-pin mr-1"></i> Bangalore <i class="ph ph-caret-down ml-1"></i>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg hidden group-hover:block z-50">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Other Cities</a>
+                        </div>
+                    </div>
+                    <a href="#" class="text-sm font-medium text-brand-dark hover:text-brand-primary transition-colors flex items-center">
+                        <i class="ph ph-user-circle mr-1"></i> Login
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="flex items-end">
+                            <i class="ph-fill ph-brain text-brand-primary text-3xl mr-2"></i>
+                            <span class="text-2xl font-bold text-brand-dark">AarogyaAI</span>
+                        </div>
+                    </div>
+                    
+                    <div class="hidden md:flex md:items-center md:space-x-8 lg:space-x-10 -ml-16">
+                        <a href="#" class="text-base font-semibold text-brand-dark hover:text-brand-primary transition-colors">Our Services</a>
+                        <a href="#" class="text-base font-semibold text-brand-dark hover:text-brand-primary transition-colors">Our Network</a>
+                        <a href="#" class="text-base font-semibold text-brand-dark hover:text-brand-primary transition-colors">Aarogyam</a>
+                        <a href="#" class="text-base font-semibold text-brand-dark hover:text-brand-primary transition-colors">One Health</a>
+                        <a href="#" class="text-base font-semibold text-red-600 hover:text-brand-primary transition-colors flex items-center">
+                            <i class="ph-fill ph-ambulance text-xl mr-1 text-red-600"></i> 24/7 Emergency
+                        </a>
+                    </div>
+                    
+                    <div>
+                        <a href="#signup" class="items-center justify-center px-6 py-3 border border-transparent text-base font-semibold rounded-lg text-white bg-blue-700 hover:bg-blue-800 transition-all shadow-md hidden md:inline-flex">
+                            Book Appointment
+                        </a>
+                        <div class="md:hidden">
+                            <button class="text-brand-dark">
+                                <i class="ph ph-list text-3xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="w-full">
+        <div class="relative hero-gradient pt-16 pb-24 md:pt-24 md:pb-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                <div class="z-10 text-center md:text-left">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-brand-dark leading-tight">
+                        Recovery is a journey.
+                        <span class="text-brand-primary">Don't walk it alone.</span>
+                    </h1>
+                    <p class="mt-6 text-lg md:text-xl text-brand-gray max-w-lg mx-auto md:mx-0">
+                        AarogyaAI is the 24/7 AI guardian that monitors vitals, manages care plans, and predicts complications. All in one app.
+                    </p>
+                    <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#signup" class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-base font-semibold rounded-lg text-white bg-brand-primary hover:bg-opacity-90 transition-all shadow-lg transform hover:-translate-y-0.5">
+                            Start Their Free 90-Day Recovery Plan
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="relative w-full max-w-sm mx-auto z-10">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div class="phone-notch"></div>
+                            
+                            <div class="phone-status-bar">
+                                <span>9:41 AM</span>
+                                <div class="flex items-center space-x-1">
+                                    <i class="ph ph-signal text-base"></i>
+                                    <i class="ph ph-wifi-high text-base"></i>
+                                    <span class="flex items-center">100% <i class="ph ph-battery-full text-base"></i></span>
+                                </div>
+                            </div>
+
+                            <div class="phone-content">
+                                <div class="flex items-center p-4 border-b border-gray-200">
+                                    <img src="https://placehold.co/48x48/E0F2F1/00796B?text=RK&font=inter" alt="Patient" class="w-10 h-10 rounded-full border-2 border-brand-primary">
+                                    <div class="ml-3">
+                                        <h3 class="font-bold text-base text-brand-dark">Mr. Rajesh K. (Dad)</h3>
+                                        <p class="text-xs text-brand-gray">Post-Cardiac Bypass (Day 12)</p>
+                                    </div>
+                                </div>
+        
+                                <div class="flex border-b border-gray-200 bg-gray-50">
+                                    <button class="dashboard-tab active" onclick="showTab('overview')">
+                                        <i class="ph ph-heartbeat align-middle"></i> <span class="hidden sm:inline">Overview</span>
+                                    </button>
+                                    <button class="dashboard-tab" onclick="showTab('plan')">
+                                        <i class="ph ph-calendar-check align-middle"></i> <span class="hidden sm:inline">Daily Plan</span>
+                                    </button>
+                                    <button class="dashboard-tab" onclick="showTab('vitals')">
+                                        <i class="ph ph-chart-line align-middle"></i> <span class="hidden sm:inline">Vitals</span>
+                                    </button>
+                                </div>
+        
+                                <div id="overview" class="dashboard-content">
+                                    <h4 class="font-bold text-lg text-brand-dark border-b border-gray-100 pb-2 mb-3">Guardian's Summary</h4>
+                                    
+                                    <div class="bg-red-50 border border-red-300 rounded-lg p-3">
+                                        <h5 class="font-bold text-red-700 flex items-center text-sm"><i class="ph-fill ph-warning text-lg mr-2"></i>AI VITAL ALERT</h5>
+                                        <p class="text-brand-dark text-sm mt-2">"Rajesh's resting heart rate is 18% above his 7-day baseline. He also reported "dizzy" in his 2 PM check-in."</p>
+                                        <p class="text-brand-primary font-semibold text-sm mt-2 flex items-center">
+                                            <i class="ph ph-alert text-base mr-1"></i> AI Verdict: High risk of infection. We have alerted his nurse, Priya.
+                                        </p>
+                                    </div>
+        
+                                    <div class="grid grid-cols-2 gap-3 mt-4">
+                                        <div class="bg-brand-light p-3 rounded-lg flex flex-col justify-between h-full">
+                                            <p class="text-xs font-semibold text-brand-primary flex items-center"><i class="ph ph-heartbeat text-sm mr-1"></i> Heart Rate (Resting)</p>
+                                            <p class="text-2xl font-bold text-brand-dark">74 <span class="text-sm text-red-600 font-normal">(+18%)</span></p>
+                                            <p class="text-xs text-brand-gray mt-1">Last night's average.</p>
+                                        </div>
+                                        <div class="bg-brand-light p-3 rounded-lg flex flex-col justify-between h-full">
+                                            <p class="text-xs font-semibold text-brand-primary flex items-center"><i class="ph ph-bed text-sm mr-1"></i> Sleep Quality Score</p>
+                                            <p class="text-2xl font-bold text-brand-dark">42/100 <span class="text-sm text-red-600 font-normal">(Poor)</span></p>
+                                            <p class="text-xs text-brand-gray mt-1">Total deep sleep: 1.2 hrs.</p>
+                                        </div>
+                                        <div class="bg-brand-light p-3 rounded-lg flex flex-col justify-between h-full">
+                                            <p class="text-xs font-semibold text-brand-primary flex items-center"><i class="ph ph-waves text-sm mr-1"></i> Blood Pressure</p>
+                                            <p class="text-2xl font-bold text-brand-dark">128/84</p>
+                                            <p class="text-xs text-brand-gray mt-1">Stable, 10 AM reading.</p>
+                                        </div>
+                                        <div class="bg-brand-light p-3 rounded-lg flex flex-col justify-between h-full">
+                                            <p class="text-xs font-semibold text-brand-primary flex items-center"><i class="ph ph-chat-circle text-sm mr-1"></i> AI Check-in Status</p>
+                                            <p class="text-2xl font-bold text-brand-dark">2/3 <span class="text-sm text-red-600 font-normal">(Reported Dizzy)</span></p>
+                                            <p class="text-xs text-brand-gray mt-1">1 upcoming check-in at 8 PM.</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-4 p-3 bg-brand-primary text-white rounded-lg text-center cursor-pointer hover:bg-opacity-90 transition-opacity">
+                                        <p class="font-bold text-sm">Tap to Connect to Nurse Priya (3 mins away)</p>
+                                    </div>
+
+                                </div>
+        
+                                <div id="plan" class="dashboard-content hidden">
+                                    <h4 class="font-bold text-lg text-brand-dark border-b border-gray-100 pb-2 mb-3">Today's Care Plan (Day 12)</h4>
+                                    
+                                    <div class="mt-3">
+                                        <h5 class="font-semibold text-brand-dark flex items-center text-base"><i class="ph ph-pill text-xl mr-2 text-brand-primary"></i>Medication Schedule</h5>
+                                        <div class="mt-2 text-sm">
+                                            <div class="task-item done">
+                                                <i class="ph-fill ph-check-square"></i>
+                                                <div>
+                                                    <p class="font-semibold">8:00 AM: Metoprolol (50mg)</p>
+                                                    <p class="text-xs text-brand-gray -mt-0.5">Taken and confirmed by Rajesh.</p>
+                                                </div>
+                                            </div>
+                                            <div class="task-item">
+                                                <i class="ph ph-square text-brand-secondary"></i>
+                                                <div>
+                                                    <p class="font-semibold">2:00 PM: Atorvastatin (10mg)</p>
+                                                    <p class="text-xs text-red-600 -mt-0.5">Reminder sent: 15 mins ago.</p>
+                                                </div>
+                                            </div>
+                                            <div class="task-item pending">
+                                                <i class="ph ph-square"></i>
+                                                <div>
+                                                    <p class="font-semibold">8:00 PM: Aspirin (75mg)</p>
+                                                    <p class="text-xs text-brand-gray -mt-0.5">Next scheduled dose.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-4 border-t border-gray-100 pt-4">
+                                        <h5 class="font-semibold text-brand-dark flex items-center text-base"><i class="ph ph-person-simple-walk text-xl mr-2 text-brand-primary"></i>Exercise & Wellness</h5>
+                                        <div class="mt-2 text-sm">
+                                            <div class="task-item done">
+                                                <i class="ph-fill ph-check-square"></i>
+                                                <span>10 AM: 5-min Diaphragmatic Breathing (Complete)</span>
+                                            </div>
+                                            <div class="task-item pending">
+                                                <i class="ph ph-square"></i>
+                                                <span>4 PM: 15-min Slow Walk (Pending)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-4 border-t border-gray-100 pt-4">
+                                        <h5 class="font-semibold text-brand-dark flex items-center text-base"><i class="ph ph-apple-logo text-xl mr-2 text-brand-primary"></i>AI Diet Suggestion</h5>
+                                        <div class="bg-brand-warm p-3 rounded-lg mt-2">
+                                            <p class="text-brand-dark text-sm font-semibold">"Based on today's vitals, AI suggests a Low-Sodium Lunch."</p>
+                                            <p class="text-brand-gray text-xs mt-1">Recommended Recipe: Moong Dal Khichdi (Low Salt). <span class="text-brand-primary font-medium cursor-pointer">View Recipe</span></p>
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-4 border-t border-gray-100 pt-4">
+                                        <h5 class="font-semibold text-brand-dark flex items-center text-base"><i class="ph ph-chat-text text-xl mr-2 text-brand-primary"></i>Patient Self-Report</h5>
+                                        <div class="bg-gray-50 p-3 rounded-lg mt-2 text-sm text-brand-dark">
+                                            <p>"Feeling a bit light-headed today after my morning meds. Otherwise, okay."</p>
+                                            <p class="text-xs text-brand-gray mt-1">Reported at 2:05 PM via AI Check-in.</p>
+                                        </div>
+                                    </div>
+                                </div>
+        
+                                <div id="vitals" class="dashboard-content hidden">
+                                    <h4 class="font-bold text-lg text-brand-dark border-b border-gray-100 pb-2 mb-3">Live Vitals Dashboard</h4>
+                                    <p class="text-sm text-brand-gray mb-4">A 7-day trend analysis of all connected biomarkers.</p>
+                                    
+                                    <img src="https://placehold.co/600x250/E0F2F1/00796B?text=Realistic+7-Day+HR+Baseline+Graph" alt="Vitals Graph" class="rounded-lg w-full mb-4 border border-brand-primary/50"
+                                            onerror="this.src='https://placehold.co/600x250/E0F2F1/00796B?text=Live+Vitals+Graph+(HR,+O2,+Sleep)'">
+
+                                    <div class="space-y-3">
+                                        <div class="flex justify-between items-center text-sm border-b pb-2">
+                                            <span class="font-semibold text-brand-dark flex items-center"><i class="ph ph-pulse text-base mr-2 text-brand-secondary"></i> Oxygen Saturation (SpO2)</span>
+                                            <span class="font-bold text-brand-primary">97% (Stable)</span>
+                                        </div>
+                                        <div class="flex justify-between items-center text-sm border-b pb-2">
+                                            <span class="font-semibold text-brand-dark flex items-center"><i class="ph ph-thermometer-simple text-base mr-2 text-red-600"></i> Temperature</span>
+                                            <span class="font-bold text-red-600">99.1°F (Trending Up)</span>
+                                        </div>
+                                        <div class="flex justify-between items-center text-sm border-b pb-2">
+                                            <span class="font-semibold text-brand-dark flex items-center"><i class="ph ph-fire text-base mr-2 text-yellow-700"></i> Daily Steps</span>
+                                            <span class="font-bold text-yellow-700">1,210 (Below Goal)</span>
+                                        </div>
+                                        <div class="flex justify-between items-center text-sm pb-2">
+                                            <span class="font-semibold text-brand-dark flex items-center"><i class="ph ph-moon text-base mr-2 text-indigo-600"></i> Deep Sleep</span>
+                                            <span class="font-bold text-indigo-600">1h 15m (Critically Low)</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <p class="text-xs text-brand-gray mt-4">Data is streamed hourly from the patient's approved wearable device.</p>
+                                </div>
+                                </div>
+                            
+                            <div class="phone-home-indicator"></div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <div id="social-proof" class="py-24 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-4xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-brand-dark">
+                    You're in Good Company.
+                </h2>
+                <p class="mt-6 text-lg text-brand-gray">
+                    Trusted by families, doctors, and partners at...
+                </p>
+
+                <div class="mt-12 flex flex-wrap justify-center items-start gap-x-10 gap-y-10 md:gap-x-16">
+                    
+                    <div class="flex flex-col items-center">
+                        <img src="pic1.png" alt="Narayana Health Logo" class="h-16 object-contain opacity-80 hover:opacity-100 transition-opacity">
+                        <p class="mt-3 text-lg font-bold text-brand-dark">Narayana Health</p>
+                    </div>
+
+                    <div class="flex flex-col items-center">
+                        <img src="pic3.png" alt="Tata 1mg Logo" class="h-16 object-contain opacity-80 hover:opacity-100 transition-opacity">
+                        <p class="mt-3 text-lg font-bold text-brand-dark">Tata 1mg</p>
+                    </div>
+                    
+                    <div class="flex flex-col items-center">
+                        <img src="pic4.png" alt="HealthifyMe Logo" class="h-16 object-contain opacity-80 hover:opacity-100 transition-opacity">
+                        <p class="mt-3 text-lg font-bold text-brand-dark">HealthifyMe</p>
+                    </div>
+                    
+                    <div class="flex flex-col items-center">
+                        <img src="pic2.png" alt="The Ken Logo" class="h-16 object-contain opacity-80 hover:opacity-100 transition-opacity">
+                        <p class="mt-3 text-lg font-bold text-brand-dark">The Ken</p>
+                    </div>
+                    
+                    <div class="flex flex-col items-center">
+                        <img src="pic5.png" alt="Finshots Logo" class="h-16 object-contain opacity-80 hover:opacity-100 transition-opacity">
+                        <p class="mt-3 text-lg font-bold text-brand-dark">Finshots</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-brand-primary">
+                    <i class="ph-fill ph-quotes text-brand-secondary text-4xl"></i>
+                    <p class="mt-4 text-lg text-brand-dark font-medium leading-relaxed">
+                        "The app sent me a 'Vital Alert' at 10 PM. My mom said she felt fine, but the AI saw her resting heart rate was 20% above her baseline. We caught a potential infection days before her next checkup. I slept for the first time in a week."
+                    </p>
+                    <div class="mt-6">
+                        <p class="font-bold text-brand-dark">Meera S., Mumbai</p>
+                        <p class="text-sm font-semibold text-brand-primary">Family Guardian</p>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-brand-primary">
+                    <i class="ph-fill ph-quotes text-brand-secondary text-4xl"></i>
+                    <p class="mt-4 text-lg text-brand-dark font-medium leading-relaxed">
+                        "It was a relief. I didn't have to bother my daughter with every small question. The AI nurse on my phone was patient, reminded me of my exercises, and it made me feel independent again."
+                    </p>
+                    <div class="mt-6">
+                        <p class="font-bold text-brand-dark">Rajesh K., Bangalore</p>
+                        <p class="text-sm font-semibold text-brand-primary">Patient</p>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-brand-primary">
+                    <i class="ph-fill ph-quotes text-brand-secondary text-4xl"></i>
+                    <p class="mt-4 text-lg text-brand-dark font-medium leading-relaxed">
+                        "AarogyaAI's data is a game-changer. I get a clear, 30-day summary of my patient's real-world recovery before our follow-up. It's the future of preventative care."
+                    </p>
+                    <div class="mt-6">
+                        <p class="font-bold text-brand-dark">Dr. R. Gupta, Cardiology</p>
+                        <p class="text-sm font-semibold text-brand-primary">Medical Partner</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-20 max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-lg border-2 border-brand-secondary/50 text-center">
+                <i class="ph-fill ph-chart-line-up text-brand-primary text-5xl"></i>
+                <h3 class="mt-4 text-2xl font-extrabold text-brand-dark">
+                    The 30% Problem We Are Built To Solve.
+                </h3>
+                <p class="mt-4 text-lg text-brand-gray leading-relaxed">
+                    "A 2024 analysis found that nearly 30% of post-cardiac surgery patients are readmitted to the hospital within 90 days. Most of these readmissions are preventable. Our AI is built to prevent them."
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="how-it-works" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-4xl mx-auto">
+                <span class="text-brand-primary font-semibold uppercase">How It Works</span>
+                <h2 class="mt-2 text-3xl md:text-4xl font-extrabold text-brand-dark">
+                    From a "Black Box" of Anxiety to a "Glass Box" of Care
+                </h2>
+                <p class="mt-4 text-lg text-brand-gray">
+                    Our AI's advantage is not just monitoring. It's fusing all the data—vitals, patient feelings, and care plans—into one single source of truth. This provides a specific, high-value outcome for every single person in the recovery journey.
+                </p>
+            </div>
+
+            <div class="mt-16 max-w-5xl mx-auto">
+                <div id="slider" class="slider-container">
+                    
+                    <div class="slider-image-before w-full relative bg-brand-warm rounded-l-xl">
+                        <div class="w-full h-full flex flex-col justify-center items-center text-center">
+                            <p class="text-2xl font-extrabold text-brand-dark mb-12">THE GUESSING GAME (Black Box)</p>
+                            
+                            <div class="flex flex-col md:flex-row items-center justify-center">
+                                <div class="flow-icon-box before-flow-icon">
+                                    <i class="ph ph-user-circle text-5xl"></i>
+                                    <p class="flow-label text-brand-dark">Anxious Patient</p>
+                                </div>
+                                
+                                <i class="ph ph-question flow-arrow"></i>
+                                
+                                <div class="flow-icon-box before-flow-icon">
+                                    <i class="ph ph-users text-5xl"></i>
+                                    <p class="flow-label text-brand-dark">Stressed Family</p>
+                                </div>
+                                
+                                <i class="ph ph-question flow-arrow"></i>
+                                
+                                <div class="flow-icon-box before-flow-icon">
+                                    <i class="ph ph-first-aid-kit text-5xl"></i>
+                                    <p class="flow-label text-brand-dark">Doctor (No Data)</p>
+                                </div>
+                            </div>
+
+                            <p class="mt-10 text-xl font-bold text-red-600 max-w-sm">
+                                The patient is alone. The family is guessing. The doctor is blind.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div id="slider-after" class="slider-image-after w-full bg-brand-light rounded-xl">
+                        <div class="w-full h-full flex flex-col justify-center items-center text-center">
+                            <p class="text-2xl font-extrabold text-brand-primary mb-10">THE GUARDIAN (Glass Box)</p>
+                            
+                            <div class="flex justify-center space-x-6 mb-8">
+                                <div class="flow-icon-box after-flow-icon">
+                                    <i class="ph ph-watch text-3xl"></i>
+                                    <p class="flow-label">Vitals (HR/O2)</p>
+                                </div>
+                                <div class="flow-icon-box after-flow-icon">
+                                    <i class="ph ph-calendar-check text-3xl"></i>
+                                    <p class="flow-label">Care Plan</p>
+                                </div>
+                                <div class="flow-icon-box after-flow-icon">
+                                    <i class="ph ph-chat-circle-dots text-3xl"></i>
+                                    <p class="flow-label">AI Check-in ("Dizzy")</p>
+                                </div>
+                            </div>
+                            
+                            <i class="ph ph-arrow-down-bold text-brand-secondary text-2xl mb-6"></i>
+                            
+                            <div class="flow-icon-box bg-brand-primary text-white max-w-xs p-4 rounded-full shadow-2xl transform scale-110">
+                                <i class="ph ph-brain text-4xl"></i>
+                                <p class="flow-label text-white">AAROGYAAI BRAIN (Risky Element Detected!)</p>
+                            </div>
+                            
+                            <i class="ph ph-arrow-down-bold text-brand-secondary text-2xl my-6"></i>
+
+                            <div class="flex justify-center space-x-6">
+                                <div class="flow-icon-box after-flow-icon border-t-4 border-brand-primary">
+                                    <i class="ph ph-device-mobile text-3xl"></i>
+                                    <p class="flow-label">Family Guardian: VITAL ALERT</p>
+                                </div>
+                                <div class="flow-icon-box after-flow-icon border-t-4 border-brand-primary">
+                                    <i class="ph ph-laptop text-3xl"></i>
+                                    <p class="flow-label">Doctor: Automated 30-Day Summary</p>
+                                </div>
+                                <div class="flow-icon-box after-flow-icon border-t-4 border-brand-primary">
+                                    <i class="ph ph-headset text-3xl"></i>
+                                    <p class="flow-label">Nurse: Human-in-the-Loop Triage Alert</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="slider-handle" class="slider-handle"></div>
+                </div>
+                <p class="text-center text-brand-gray mt-4 text-sm font-semibold">Drag the slider to see how the AI connects the dots and empowers everyone.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="data-dividend" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="text-brand-primary font-semibold uppercase">Our Business Model: The Partnership</span>
+                <h2 class="mt-2 text-3xl md:text-4xl font-extrabold text-brand-dark">
+                    We Are the Only Health Platform That Pays You.
+                </h2>
+                <p class="mt-6 text-lg text-brand-gray leading-relaxed">
+                    Our core "AarogyaAI Guardian" service is completely free for your 90-day recovery. We believe peace of mind should not be a luxury.
+                    <br/><br/>
+                    Our model is different. Your anonymized recovery data is incredibly valuable for medical research. If you choose to opt-in to our "Data Cooperative," we license this data to vetted researchers to help cure disease.
+                    <br/><br/>
+                    We then share the revenue with you. This Data Dividend is our commitment to making you a partner in global health innovation.
+                </p>
+                <div class="mt-8">
+                    <a href="#signup" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-semibold rounded-lg text-white bg-brand-primary hover:bg-opacity-90 transition-all shadow-md">
+                        Learn About Our Trust Promise
+                    </a>
+                </div>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="bg-brand-light p-6 rounded-xl border border-brand-secondary/30">
+                    <i class="ph-fill ph-user-circle-check text-brand-primary text-3xl"></i>
+                    <h3 class="mt-3 text-xl font-bold text-brand-dark">AarogyaAI Guardian</h3>
+                    <p class="mt-1 text-3xl font-extrabold text-brand-dark">₹0 <span class="text-base font-normal text-brand-gray">/ 90-Day Plan</span></p>
+                    <ul class="mt-4 space-y-2 text-brand-gray">
+                        <li class="flex items-center"><i class="ph-fill ph-check-circle text-brand-secondary mr-2"></i>Predictive Alerts & Care Triage</li>
+                        <li class="flex items-center"><i class="ph-fill ph-check-circle text-brand-secondary mr-2"></i>AI Dietitian & Wellness Coach</li>
+                        <li class="flex items-center"><i class="ph-fill ph-check-circle text-brand-secondary mr-2"></i>Family Guardian Dashboard</li>
+                    </ul>
+                </div>
+                <div class="bg-brand-warm p-6 rounded-xl border border-gray-200">
+                    <i class="ph-fill ph-coins text-yellow-700 text-3xl"></i>
+                    <h3 class="mt-3 text-xl font-bold text-brand-dark">The "Data Dividend"</h3>
+                    <p class="mt-1 text-3xl font-extrabold text-brand-dark">We Pay You <span class="text-base font-normal text-brand-gray">(Optional Partnership)</span></p>
+                    <ul class="mt-4 space-y-2 text-brand-gray">
+                        <li class="flex items-center"><i class="ph-fill ph-check-circle text-yellow-700 mr-2"></i>Help accelerate medical research</li>
+                        <li class="flex items-center"><i class="ph-fill ph-check-circle text-yellow-700 mr-2"></i>Your data is anonymized and aggregated</li>
+                        <li class="flex items-center"><i class="ph-fill ph-check-circle text-yellow-700 mr-2"></i>Receive a share of the research revenue</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="about" class="py-24 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-brand-dark">
+                Ready to find peace of mind?
+            </h2>
+             <p class="mt-4 text-lg text-brand-gray max-w-2xl mx-auto">
+                Join the recovery platform trusted by families and top hospitals across India. It only takes 3 minutes to set up your Guardian.
+            </p>
+            <div class="mt-8">
+                 <a href="#signup" class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-base font-semibold rounded-lg text-white bg-brand-primary hover:bg-opacity-90 transition-all shadow-lg transform hover:-translate-y-0.5">
+                    Start Their Free 90-Day Recovery Plan
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Call to Action</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font import for better modern look */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        .font-inter {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom gradient for the button */
+        .cta-gradient {
+            background-image: linear-gradient(to right, #00BFFF, #1E90FF);
+            transition: all 0.3s ease;
+        }
+        .cta-gradient:hover {
+            background-image: linear-gradient(to right, #1E90FF, #00BFFF);
+            box-shadow: 0 10px 15px -3px rgba(30, 144, 255, 0.5), 0 4px 6px -2px rgba(30, 144, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50">
+
+    <!-- FINAL CALL TO ACTION SECTION (THE GUARDIAN PLAN) -->
+    <section id="cta-final" class="py-20 md:py-32 bg-gray-900">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+
+            <!-- Headline: Stop Guessing. Start Knowing. Today. -->
+            <h1 class="text-white text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight tracking-tight mb-6">
+                Stop Guessing. Start Knowing. <span class="text-blue-400">Today.</span>
+            </h1>
+
+            <!-- Sub-headline -->
+            <p class="text-gray-300 text-lg sm:text-xl md:text-2xl mb-12 max-w-3xl mx-auto">
+                You are 3 minutes away from 24/7 peace of mind. The "post-discharge gap" is a 90-day problem, and you can close it right now, for free. This is the easiest, most important decision you will make in their recovery.
+            </p>
+
+            <!-- The Button (The CTA) -->
+            <a href="#signup" class="inline-block px-12 py-4 text-xl font-bold text-white uppercase rounded-xl shadow-lg cta-gradient transform hover:scale-[1.03] transition duration-300 ease-in-out cursor-pointer" role="button">
+                Activate Your Free 90-Day Guardian Plan
+            </a>
+
+            <!-- Below the button, the final trust-builder -->
+            <p class="mt-6 text-sm text-blue-300 font-medium">
+                100% free. No credit card. Ever. Your trust is our foundation.
+            </p>
+            
+        </div>
+    </section>
+
+</body>
+</html>
+
+
+    <div id="faqs" class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <span class="text-brand-primary font-semibold uppercase">Questions?</span>
+                <h2 class="mt-2 text-3xl md:text-4xl font-extrabold text-brand-dark">
+                    Your Most Asked Questions, Answered.
+                </h2>
+            </div>
+
+            <div class="mt-12 space-y-4">
+                
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="faq-question-button p-5 bg-gray-50 hover:bg-gray-100" aria-expanded="false" aria-controls="faq-answer-1" onclick="toggleFaq(this)">
+                        1. Is the 90-Day Guardian service truly free? What is the catch?
+                        <i class="ph ph-caret-down text-2xl text-brand-primary"></i>
+                    </button>
+                    <div id="faq-answer-1" class="faq-answer px-5">
+                        <p>Yes, the core "AarogyaAI Guardian" service, which includes predictive alerts and the care dashboard, is 100% free for the 90-day critical recovery period. Our business model is based on the voluntary "Data Cooperative." We license anonymized, aggregated recovery data to medical researchers (only if you opt-in), and we share that revenue with you (the Data Dividend).</p>
+                    </div>
+                </div>
+
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="faq-question-button p-5 bg-gray-50 hover:bg-gray-100" aria-expanded="false" aria-controls="faq-answer-2" onclick="toggleFaq(this)">
+                        2. How is my personal medical data kept private and secure?
+                        <i class="ph ph-caret-down text-2xl text-brand-primary"></i>
+                    </button>
+                    <div id="faq-answer-2" class="faq-answer px-5">
+                        <p>We adhere to the highest international security standards (HIPAA/GDPR equivalent). All patient-identifying information is encrypted and anonymized before being aggregated for research. Your individual health record is strictly private, shared only with your designated family guardian and medical team. We treat your data with the same care we treat your recovery.</p>
+                    </div>
+                </div>
+
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="faq-question-button p-5 bg-gray-50 hover:bg-gray-100" aria-expanded="false" aria-controls="faq-answer-3" onclick="toggleFaq(this)">
+                        3. Do I need a special device or is the app complicated for elders to use?
+                        <i class="ph ph-caret-down text-2xl text-brand-primary"></i>
+                    </button>
+                    <div id="faq-answer-3" class="faq-answer px-5">
+                        <p>The app is designed to be extremely simple. It runs on any modern smartphone (iOS/Android). For vitals, it can connect to most popular smartwatches and fitness trackers. Crucially, the elder patient only interacts with a simplified "AI Check-in" chat, while the family guardian manages the complexity through the main dashboard.</p>
+                    </div>
+                </div>
+                
+                <div class="text-center pt-8">
+                    <a href="#" class="text-lg font-semibold text-brand-primary hover:text-brand-dark transition-colors flex items-center justify-center">
+                        <i class="ph ph-question-circle mr-2"></i> View All FAQs and Technical Documents
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="bg-brand-dark text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 border-b border-brand-gray/50 pb-12">
+                
+                <div class="col-span-2 md:col-span-2">
+                    <div class="flex items-end text-3xl font-extrabold text-brand-secondary">
+                        <i class="ph-fill ph-brain text-brand-secondary text-3xl mr-2"></i>
+                        AarogyaAI
+                    </div>
+                    <p class="mt-4 text-brand-gray text-sm max-w-xs">
+                        The 24/7 AI Guardian for post-operative recovery. Built in partnership with leading Indian hospitals.
+                    </p>
+                    <div class="mt-6 flex space-x-4">
+                        <a href="#" class="text-brand-gray hover:text-brand-secondary transition-colors"><i class="ph-fill ph-linkedin-logo text-xl"></i></a>
+                        <a href="#" class="text-brand-gray hover:text-brand-secondary transition-colors"><i class="ph-fill ph-twitter-logo text-xl"></i></a>
+                        <a href="#" class="text-brand-gray hover:text-brand-secondary transition-colors"><i class="ph-fill ph-instagram-logo text-xl"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-sm mb-4">Product</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#how-it-works" class="text-brand-gray hover:text-white transition-colors">How it Works</a></li>
+                        <li><a href="#" class="text-brand-gray hover:text-white transition-colors">AI Triage Alerts</a></li>
+                        <li><a href="#" class="text-brand-gray hover:text-white transition-colors">Guardian Dashboard</a></li>
+                        <li><a href="#" class="text-brand-gray hover:text-white transition-colors">Supported Wearables</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-sm mb-4">Company</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="text-brand-gray hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="text-brand-gray hover:text-white transition-colors">Careers (We're Hiring!)</a></li>
+                        <li><a href="#" class="text-brand-gray hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#" class="text-brand-gray hover:text-white transition-colors">Medical Partners</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-sm mb-4">Legal</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="text-brand-gray hover:text-white transition-colors">Terms & Conditions</a></li>
+                        <li><a href="#" class="text-brand-gray hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="text-brand-gray hover:text-white transition-colors">Security Statement</a></li>
+                        <li><a href="#faqs" class="text-brand-gray hover:text-white transition-colors">FAQs</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="mt-8 flex flex-col md:flex-row justify-between items-center text-brand-gray text-xs">
+                <p>&copy; 2025 AarogyaAI HealthTech Private Ltd. All rights reserved.</p>
+                <p class="mt-2 md:mt-0">Made with <i class="ph-fill ph-heart text-red-500 mx-0.5 text-base"></i> for India.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Tab functionality for Phone Mockup
+        function showTab(tabId) {
+            document.querySelectorAll('.dashboard-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            document.getElementById(tabId).classList.remove('hidden');
+            
+            document.querySelectorAll('.dashboard-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`.dashboard-tab[onclick*='${tabId}']`).classList.add('active');
+        }
+
+        // FAQ Toggle Functionality
+        function toggleFaq(button) {
+            const answer = button.nextElementSibling;
+            
+            // Check if the button is currently expanded
+            const isExpanded = button.classList.contains('active');
+
+            // Collapse all others and remove active class from their buttons
+            document.querySelectorAll('.faq-question-button').forEach(btn => {
+                btn.classList.remove('active');
+                btn.nextElementSibling.classList.remove('active');
+            });
+
+            // Toggle the clicked one
+            if (!isExpanded) {
+                button.classList.add('active');
+                answer.classList.add('active');
+            }
+        }
+
+        // Interactive Slider functionality
+        const slider = document.getElementById('slider');
+        const sliderAfter = document.getElementById('slider-after');
+        const sliderHandle = document.getElementById('slider-handle');
+
+        let isDragging = false;
+        let sliderRect; 
+
+        function initSlider() {
+             sliderRect = slider.getBoundingClientRect();
+
+             // Mouse Events
+             sliderHandle.addEventListener('mousedown', (e) => {
+                 isDragging = true;
+                 slider.style.cursor = 'ew-resize';
+                 e.preventDefault(); 
+             });
+
+             document.addEventListener('mouseup', () => {
+                 isDragging = false;
+                 slider.style.cursor = 'default';
+             });
+
+             document.addEventListener('mousemove', (e) => {
+                 if (!isDragging) return;
+                 handleDrag(e.clientX);
+             });
+             
+             // Touch Events
+             sliderHandle.addEventListener('touchstart', (e) => {
+                 isDragging = true;
+                 e.preventDefault();
+             });
+
+             document.addEventListener('touchend', () => {
+                 isDragging = false;
+             });
+
+             document.addEventListener('touchmove', (e) => {
+                 if (!isDragging || !e.touches[0]) return;
+                 handleDrag(e.touches[0].clientX);
+             });
+        }
+        
+        function handleDrag(clientX) {
+            if (!sliderRect) {
+                sliderRect = slider.getBoundingClientRect();
+            }
+            
+            let x = clientX - sliderRect.left;
+
+            // Constrain x within the bounds of the slider
+            x = Math.max(0, Math.min(x, sliderRect.width));
+
+            // Update clip-path for the after image
+            sliderAfter.style.clipPath = `polygon(${x}px 0, 100% 0, 100% 100%, ${x}px 100%)`;
+
+            // Update handle position
+            sliderHandle.style.left = `${x}px`;
+        }
+
+        // Initialize elements when the DOM is fully loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            showTab('overview');
+            initSlider(); // Initialize the slider functionality
+        });
+    </script>
+</body>
+</html>
